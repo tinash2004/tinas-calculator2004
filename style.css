@@ -1,0 +1,241 @@
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(160deg, #d7c3f8 0%, #c8aff2 50%, #bda1ec 100%);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.scene-wrapper {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2.5rem 1rem;
+  overflow: hidden;
+}
+
+/* المان‌های تزئینی اطراف */
+.deco-star,
+.deco-heart {
+  position: absolute;
+  pointer-events: none;
+  color: rgba(124, 82, 196, 0.45);
+}
+
+.deco-star {
+  font-size: 1.5rem;
+}
+
+.deco-heart {
+  font-size: 1.8rem;
+}
+
+.star-1 { top: 22%; left: 16%; }
+.star-2 { top: 58%; left: 14%; font-size: 1.2rem; }
+.star-3 { top: 42%; right: 15%; }
+.star-4 { bottom: 14%; right: 18%; font-size: 1rem; color: rgba(255, 255, 255, 0.75); }
+
+.heart-1 { top: 36%; left: 13%; color: rgba(255, 255, 255, 0.65); }
+.heart-2 { bottom: 18%; left: 16%; }
+.heart-3 { top: 24%; right: 14%; }
+
+/* بدنه اصلی ماشین‌حساب */
+.calculator-shell {
+  position: relative;
+  width: 100%;
+  max-width: 350px;
+  background: linear-gradient(180deg, #efe7fc 0%, #e4d7fa 100%);
+  border-radius: 34px;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 24px 48px rgba(87, 49, 148, 0.25),
+    inset 0 2px 3px rgba(255, 255, 255, 0.9),
+    inset 0 -4px 8px rgba(139, 102, 204, 0.25);
+}
+
+/* پاپیون بالا */
+.bow-deco {
+  position: absolute;
+  top: -18px;
+  left: 24px;
+  width: 86px;
+  height: 54px;
+  transform: rotate(-16deg);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.bow-loop {
+  position: absolute;
+  top: 6px;
+  width: 36px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #c79cf5, #9664d9);
+  box-shadow: 0 4px 10px rgba(88, 45, 145, 0.3), inset 0 2px 3px rgba(255, 255, 255, 0.5);
+}
+
+.bow-left { left: 4px; }
+.bow-right { right: 4px; }
+
+.bow-tail {
+  position: absolute;
+  bottom: 0;
+  width: 14px;
+  height: 24px;
+  background: linear-gradient(180deg, #a674e3, #824ec7);
+  border-radius: 0 0 6px 6px;
+}
+
+.bow-tail-left { left: 26px; transform: rotate(22deg); }
+.bow-tail-right { right: 26px; transform: rotate(-22deg); }
+
+.bow-knot {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  background: linear-gradient(145deg, #b887ee, #7d48c2);
+  box-shadow: 0 2px 5px rgba(68, 30, 120, 0.35);
+}
+
+/* سه نقطه بالای پنجره */
+.win-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #b99be8;
+  box-shadow: inset 0 1px 2px rgba(74, 38, 130, 0.35);
+}
+
+/* صفحه‌نمایش تیره */
+.calc-screen {
+  background: linear-gradient(180deg, #322447 0%, #241936 100%);
+  border-radius: 18px;
+  min-height: 106px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow:
+    inset 0 4px 10px rgba(10, 4, 20, 0.6),
+    0 2px 0 rgba(255, 255, 255, 0.65);
+}
+
+.screen-sparkle {
+  color: #b794f4;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.expr-text {
+  color: #cbb8eb;
+  font-size: 0.95rem;
+  min-height: 22px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.result-text {
+  color: #f8f4ff;
+  font-size: 2.35rem;
+  font-weight: 700;
+  line-height: 1.1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* دکمه‌ها */
+.calc-key {
+  height: 52px;
+  border: none;
+  border-radius: 15px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  transition: transform 0.08s ease, filter 0.15s ease;
+  cursor: pointer;
+}
+
+.calc-key:hover {
+  filter: brightness(1.03);
+}
+
+.calc-key:active {
+  transform: translateY(2px) scale(0.98);
+}
+
+/* دکمه‌های اعداد و اعشار */
+.key-num {
+  background: linear-gradient(180deg, #faf6ff 0%, #ede3fc 100%);
+  color: #2d1e46;
+  box-shadow:
+    0 4px 0 #c8b3eb,
+    0 6px 12px rgba(96, 58, 158, 0.16),
+    inset 0 1px 1px #ffffff;
+}
+
+.key-num:active {
+  box-shadow: 0 1px 0 #c8b3eb, inset 0 2px 4px rgba(96, 58, 158, 0.2);
+}
+
+/* دکمه‌های ردیف بالا (C, ±, √) */
+.key-accent {
+  background: linear-gradient(180deg, #d8c2fa 0%, #c3a5f2 100%);
+  color: #2d1e46;
+  box-shadow:
+    0 4px 0 #a380dc,
+    0 6px 12px rgba(96, 58, 158, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.7);
+}
+
+.key-accent:active {
+  box-shadow: 0 1px 0 #a380dc;
+}
+
+/* دکمه‌های عملگر و مساوی */
+.key-op,
+.key-equal {
+  background: linear-gradient(180deg, #a779eb 0%, #8c59db 100%);
+  color: #ffffff;
+  box-shadow:
+    0 4px 0 #6d3fb8,
+    0 6px 14px rgba(109, 63, 184, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+.key-op:active,
+.key-equal:active {
+  box-shadow: 0 1px 0 #6d3fb8;
+}
+
+.bottom-flourish {
+  color: #9e7cd4;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 400px) {
+  .calculator-shell {
+    max-width: 315px;
+    border-radius: 28px;
+  }
+
+  .calc-key {
+    height: 46px;
+    font-size: 1.1rem;
+  }
+
+  .result-text {
+    font-size: 2rem;
+  }
+}
